@@ -1,0 +1,1003 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CSS Selectors — Ultimate Reference Guide</title>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0d0f14;
+    --surface: #13161e;
+    --surface2: #1a1e2a;
+    --border: #252a38;
+    --accent: #00e5ff;
+    --accent2: #ff6b6b;
+    --accent3: #b06fff;
+    --accent4: #39ff8f;
+    --text: #e2e8f0;
+    --muted: #7a8299;
+    --code-bg: #0a0c12;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Syne', sans-serif;
+    line-height: 1.6;
+    min-height: 100vh;
+  }
+
+  /* ── HEADER ── */
+  header {
+    padding: 60px 40px 40px;
+    border-bottom: 1px solid var(--border);
+    background: linear-gradient(135deg, #0d0f14 0%, #111520 100%);
+    position: relative;
+    overflow: hidden;
+  }
+  header::before {
+    content: '';
+    position: absolute;
+    top: -80px; right: -80px;
+    width: 400px; height: 400px;
+    background: radial-gradient(circle, rgba(0,229,255,0.07) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  header::after {
+    content: '';
+    position: absolute;
+    bottom: -60px; left: 10%;
+    width: 300px; height: 300px;
+    background: radial-gradient(circle, rgba(176,111,255,0.06) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .header-tag {
+    display: inline-block;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--accent);
+    background: rgba(0,229,255,0.08);
+    border: 1px solid rgba(0,229,255,0.2);
+    padding: 4px 12px;
+    border-radius: 4px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+  }
+  h1 {
+    font-size: clamp(2rem, 5vw, 3.8rem);
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -1px;
+  }
+  h1 span { color: var(--accent); }
+  .subtitle {
+    margin-top: 12px;
+    color: var(--muted);
+    font-size: 1rem;
+    max-width: 500px;
+  }
+
+  /* ── LAYOUT ── */
+  .container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 40px 24px 80px;
+  }
+
+  /* ── TOC ── */
+  .toc {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--accent);
+    border-radius: 8px;
+    padding: 24px 28px;
+    margin-bottom: 48px;
+  }
+  .toc-title {
+    font-size: 0.75rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--accent);
+    font-family: 'JetBrains Mono', monospace;
+    margin-bottom: 16px;
+  }
+  .toc-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 8px;
+  }
+  .toc-grid a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 0.88rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 10px;
+    border-radius: 4px;
+    transition: all 0.2s;
+  }
+  .toc-grid a:hover { color: var(--accent); background: rgba(0,229,255,0.05); }
+  .toc-grid a .num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.75rem;
+    color: var(--accent);
+    min-width: 22px;
+  }
+
+  /* ── SECTION ── */
+  section {
+    margin-bottom: 56px;
+    scroll-margin-top: 20px;
+  }
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 20px;
+  }
+  .section-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.75rem;
+    color: var(--accent);
+    background: rgba(0,229,255,0.08);
+    border: 1px solid rgba(0,229,255,0.2);
+    padding: 4px 10px;
+    border-radius: 4px;
+    white-space: nowrap;
+  }
+  h2 {
+    font-size: 1.35rem;
+    font-weight: 700;
+    letter-spacing: -0.3px;
+  }
+
+  /* ── CARD GRID ── */
+  .card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 16px;
+  }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+  .card:hover {
+    border-color: rgba(0,229,255,0.3);
+    transform: translateY(-2px);
+  }
+  .card-head {
+    padding: 14px 18px 10px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .card-label {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--text);
+    letter-spacing: 0.3px;
+  }
+  .badge {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    padding: 2px 8px;
+    border-radius: 3px;
+    font-weight: 600;
+  }
+  .badge-blue  { background: rgba(0,229,255,0.1);   color: var(--accent);  border: 1px solid rgba(0,229,255,0.2);  }
+  .badge-red   { background: rgba(255,107,107,0.1); color: var(--accent2); border: 1px solid rgba(255,107,107,0.2);}
+  .badge-purple{ background: rgba(176,111,255,0.1); color: var(--accent3); border: 1px solid rgba(176,111,255,0.2);}
+  .badge-green { background: rgba(57,255,143,0.1);  color: var(--accent4); border: 1px solid rgba(57,255,143,0.2); }
+
+  pre {
+    margin: 0;
+    padding: 14px 18px;
+    background: var(--code-bg);
+    overflow-x: auto;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.8rem;
+    line-height: 1.7;
+  }
+  .comment  { color: #4a5568; }
+  .selector { color: var(--accent); font-weight: 600; }
+  .string   { color: #f6c90e; }
+  .keyword  { color: var(--accent3); }
+  .method   { color: var(--accent4); }
+  .html-tag { color: var(--accent2); }
+
+  /* ── FULL-WIDTH CARD ── */
+  .card-full {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 16px;
+  }
+  .card-full .card-head { }
+  .card-full pre { }
+
+  /* ── TABLE ── */
+  .cheatsheet {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.85rem;
+    background: var(--surface);
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+  }
+  .cheatsheet thead tr {
+    background: var(--surface2);
+  }
+  .cheatsheet th {
+    padding: 12px 16px;
+    text-align: left;
+    font-size: 0.72rem;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--accent);
+    font-family: 'JetBrains Mono', monospace;
+    border-bottom: 1px solid var(--border);
+  }
+  .cheatsheet td {
+    padding: 11px 16px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+  .cheatsheet tr:last-child td { border-bottom: none; }
+  .cheatsheet tr:hover td { background: rgba(255,255,255,0.02); }
+  .cheatsheet code {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.8rem;
+    color: var(--accent);
+    background: rgba(0,229,255,0.08);
+    padding: 2px 7px;
+    border-radius: 3px;
+  }
+  .cheatsheet .desc { color: var(--muted); font-size: 0.82rem; }
+  .cheatsheet .example-col { color: var(--accent4); font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; }
+
+  /* ── TIPS ── */
+  .tips-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 14px;
+  }
+  .tip {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 16px 18px;
+  }
+  .tip-icon { font-size: 1.3rem; margin-bottom: 8px; }
+  .tip h4 { font-size: 0.9rem; font-weight: 700; margin-bottom: 6px; }
+  .tip p { font-size: 0.82rem; color: var(--muted); line-height: 1.5; }
+  .tip code {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.78rem;
+    color: var(--accent4);
+    background: rgba(57,255,143,0.06);
+    padding: 1px 5px;
+    border-radius: 3px;
+  }
+
+  /* ── DIVIDER ── */
+  hr { border: none; border-top: 1px solid var(--border); margin: 40px 0; }
+
+  /* ── BACK TO TOP ── */
+  .back-top {
+    display: inline-block;
+    margin-top: 40px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.78rem;
+    color: var(--accent);
+    text-decoration: none;
+    border: 1px solid rgba(0,229,255,0.2);
+    padding: 8px 16px;
+    border-radius: 4px;
+    transition: all 0.2s;
+  }
+  .back-top:hover { background: rgba(0,229,255,0.08); }
+
+  @media (max-width: 600px) {
+    header { padding: 40px 20px 30px; }
+    .card-grid { grid-template-columns: 1fr; }
+    .toc-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header id="top">
+  <div class="header-tag">Playwright · JavaScript</div>
+  <h1>CSS Selectors<br><span>Ultimate Reference</span></h1>
+  <p class="subtitle">Your go-to guide for every CSS selector pattern — from basics to real-world Playwright usage.</p>
+</header>
+
+<div class="container">
+
+  <!-- TOC -->
+  <div class="toc">
+    <div class="toc-title">// Table of Contents</div>
+    <div class="toc-grid">
+      <a href="#s1"><span class="num">01</span> ID Selector</a>
+      <a href="#s2"><span class="num">02</span> Class Selector</a>
+      <a href="#s3"><span class="num">03</span> Tag Selector</a>
+      <a href="#s4"><span class="num">04</span> Attribute Selector</a>
+      <a href="#s5"><span class="num">05</span> Attribute Matchers</a>
+      <a href="#s6"><span class="num">06</span> Tag + Attribute</a>
+      <a href="#s7"><span class="num">07</span> Parent &gt; Child</a>
+      <a href="#s8"><span class="num">08</span> Descendant</a>
+      <a href="#s9"><span class="num">09</span> nth-child / last / first</a>
+      <a href="#s10"><span class="num">10</span> Sibling Selectors</a>
+      <a href="#s11"><span class="num">11</span> Pseudo Selectors</a>
+      <a href="#s12"><span class="num">12</span> Combining Selectors</a>
+      <a href="#s13"><span class="num">13</span> Playwright Methods</a>
+      <a href="#s14"><span class="num">14</span> Cheat Sheet Table</a>
+      <a href="#s15"><span class="num">15</span> Pro Tips</a>
+    </div>
+  </div>
+
+  <!-- 01 ID -->
+  <section id="s1">
+    <div class="section-header">
+      <span class="section-num">01</span>
+      <h2>ID Selector</h2>
+      <span class="badge badge-blue">#id</span>
+    </div>
+    <div class="card-grid">
+      <div class="card">
+        <div class="card-head"><span class="card-label">HTML</span></div>
+        <pre><span class="html-tag">&lt;input</span> <span class="string">id</span>=<span class="string">"username"</span> type=<span class="string">"text"</span><span class="html-tag">&gt;</span>
+<span class="html-tag">&lt;button</span> <span class="string">id</span>=<span class="string">"signInBtn"</span><span class="html-tag">&gt;</span>Login<span class="html-tag">&lt;/button&gt;</span></pre>
+      </div>
+      <div class="card">
+        <div class="card-head"><span class="card-label">Playwright</span></div>
+        <pre><span class="comment">// Syntax: #id</span>
+<span class="keyword">await</span> page.<span class="method">locator</span>(<span class="string">"#username"</span>).<span class="method">fill</span>(<span class="string">"rahulshetty"</span>);
+<span class="keyword">await</span> page.<span class="method">locator</span>(<span class="string">"#signInBtn"</span>).<span class="method">click</span>();</pre>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02 CLASS -->
+  <section id="s2">
+    <div class="section-header">
+      <span class="section-num">02</span>
+      <h2>Class Selector</h2>
+      <span class="badge badge-purple">.class</span>
+    </div>
+    <div class="card-grid">
+      <div class="card">
+        <div class="card-head"><span class="card-label">HTML</span></div>
+        <pre><span class="html-tag">&lt;button</span> <span class="string">class</span>=<span class="string">"btn btn-primary"</span><span class="html-tag">&gt;</span>Login<span class="html-tag">&lt;/button&gt;</span>
+<span class="html-tag">&lt;div</span> <span class="string">class</span>=<span class="string">"error-msg"</span><span class="html-tag">&gt;</span>Invalid<span class="html-tag">&lt;/div&gt;</span></pre>
+      </div>
+      <div class="card">
+        <div class="card-head"><span class="card-label">Playwright</span></div>
+        <pre><span class="comment">// Single class</span>
+<span class="keyword">await</span> page.<span class="method">locator</span>(<span class="string">".btn"</span>).<span class="method">click</span>();
+
+<span class="comment">// Multiple classes (AND logic)</span>
+<span class="keyword">await</span> page.<span class="method">locator</span>(<span class="string">".btn.btn-primary"</span>).<span class="method">click</span>();
+
+<span class="comment">// Read text</span>
+<span class="keyword">await</span> page.<span class="method">locator</span>(<span class="string">".error-msg"</span>).<span class="method">textContent</span>();</pre>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 TAG -->
+  <section id="s3">
+    <div class="section-header">
+      <span class="section-num">03</span>
+      <h2>Tag Name Selector</h2>
+      <span class="badge badge-green">tag</span>
+    </div>
+    <div class="card-grid">
+      <div class="card">
+        <div class="card-head"><span class="card-label">HTML</span></div>
+        <pre><span class="html-tag">&lt;button&gt;</span>Submit<span class="html-tag">&lt;/button&gt;</span>
+<span class="html-tag">&lt;input</span> type=<span class="string">"text"</span><span class="html-tag">&gt;</span>
+<span class="html-tag">&lt;a</span> href=<span class="string">"..."</span><span class="html-tag">&gt;</span>Click me<span class="html-tag">&lt;/a&gt;</span></pre>
+      </div>
+      <div class="card">
+        <div class="card-head"><span class="card-label">Playwright</span></div>
+        <pre><span class="keyword">await</span> page.<span class="method">locator</span>(<span class="string">"button"</span>).<span class="method">click</span>();
+<span class="keyword">await</span> page.<span class="method">locator</span>(<span class="string">"input"</span>).<span class="method">fill</span>(<span class="string">"test"</span>);
+<span class="keyword">await</span> page.<span class="method">locator</span>(<span class="string">"a"</span>).<span class="method">first</span>().<span class="method">click</span>();
+
+<span class="comment">// Count all buttons on page</span>
+<span class="keyword">const</span> count = <span class="keyword">await</span> page.<span class="method">locator</span>(<span class="string">"button"</span>).<span class="method">count</span>();</pre>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 ATTRIBUTE -->
+  <section id="s4">
+    <div class="section-header">
+      <span class="section-num">04</span>
+      <h2>Attribute Selector</h2>
+      <span class="badge badge-red">[attr='val']</span>
+    </div>
+    <div class="card-grid">
+      <div class="card">
+        <div class="card-head"><span class="card-label">HTML</span></div>
+        <pre><span class="html-tag">&lt;input</span> type=<span class="string">"text"</span> name=<span class="string">"username"</span><span class="html-tag">&gt;</span>
+<span class="html-tag">&lt;input</span> type=<span class="string">"password"</span><span class="html-tag">&gt;</span>
+<span class="html-tag">&lt;input</span> placeholder=<span class="string">"Enter email"</span><span class="html-tag">&gt;</span></pre>
+      </div>
+      <div class="card">
+        <div class="card-head"><span class="card-label">Playwright</span></div>
+        <pre><span class="comment">// By type</span>
+<span class="keyword">await</span> page.<span class="method">locator</span>(<span class="string">"[type='text']"</span>).<span class="method">fill</span>(<span class="string">"rahulshetty"</span>);
+<span class="keyword">await</span> page.<span class="method">locator</span>(<span class="string">"[type='password']"</span>).<span class="method">fill</span>(<span class="string">"pass"</span>);
+
+<span class="comment">// By name</span>
+<span class="keyword">await</span> page.<span class="method">locator</span>(<span class="string">"[name='username']"</span>).<span class="method">fill</span>(<span class="string">"test"</span>);
+
+<span class="comment">// By placeholder</span>
+<span class="keyword">await</span> page.<span class="method">locator</span>(<span class="string">"[placeholder='Enter email']"</span>).<span class="method">fill</span>(<span class="string">"a@b.com"</span>);</pre>
+      </div>
+    </div>
+  </section>
+
+  <!-- 05 ATTRIBUTE MATCHERS -->
+  <section id="s5">
+    <div class="section-header">
+      <span class="section-num">05</span>
+      <h2>Attribute Value Matchers</h2>
+      <span class="badge badge-blue">*= ^= $=</span>
+    </div>
+    <div class="card-full">
+      <div class="card-head"><span class="card-label">Contains &nbsp;<code style="font-size:0.75rem;background:rgba(0,229,255,0.1);color:var(--accent);padding:2px 6px;border-radius:3px;">*=</code></span></div>
+      <pre><span class="comment">// HTML: &lt;div style="display: block; color: red;"&gt;Error!&lt;/div&gt;</span>
+<span class="keyword">await</span> page.<span class="method">locator</span>(<span class="string">"[style*='display: block']"</span>).<span class="method">textContent</span>();
+
+<span class="comment">// HTML: &lt;a href="https://rahulshettyacademy.com/login"&gt;</span>
+<span class="keyword">await</span> page.<span class="method">locator</span>(<span class="string">"[href*='rahulshetty']"</span>).<span class="method">click</span>();
+
+<span class="comment">// HTML: &lt;input class="form-login-input"&gt;</span>
+<span class="keyword">await</span> page.<span class="method">locator</span>(<span class="string">"[class*='login']"</span>).<span class="method">fill</span>(<span class="string">"value"</span>);</pre>
+    </div>
+    <div class="card-full">
+      <div class="card-head"><span class="card-label">Starts With &nbsp;<code style="font-size:0.75rem;background:rgba(0,229,255,0.1);color:var(--accent);padding:2px 6px;border-radius:3px;">^=</code></span></div>
+      <pre><span class="comment">// HTML: &lt;input name="user_123"&gt;</span>
+<span class="keyword">await</span> page.<span class="method">locator</span>(<span class="string">"[name^='user']"</span>).<span class="method">fill</span>(<span class="string">"rahulshetty"</span>);
+
+<span class="comment">// HTML: &lt;a href="https://rahulshetty.com"&gt;</span>
+<span class="keyword">await</span> page.<span class="method">locator</span>(<span class="string">"[href^='https']"</span>).<span class="method">click</span>();</pre>
+    </div>
+    <div class="card-full">
+      <div class="card-head"><span class="card-label">Ends With &nbsp;<code style="font-size:0.75rem;background:rgba(0,229,255,0.1);color:var(--accent);padding:2px 6px;border-radius:3px;">$=</code></span></div>
+      <pre><span class="comment">// HTML: &lt;input name="loginUsername"&gt;</span>
+<span class="keyword">await</span> page.<span class="method">locator</span>(<span class="string">"[name$='Username']"</span>).<span class="method">fill</span>(<span class="string">"rahulshetty"</span>);
+
+<span class="comment">// HTML: &lt;a href="/loginpagePractise/"&gt;</span>
+<span class="keyword">await</span> page.<span class="method">locator</span>(<span class="string">"[href$='Practise/']"</span>).<span class="method">click</span>();</pre>
+    </div>
+  </section>
+
+  <!-- 06 TAG + ATTRIBUTE -->
+  <section id="s6">
+    <div class="section-header">
+      <span class="section-num">06</span>
+      <h2>Tag + Attribute Combined</h2>
+      <span class="badge badge-purple">tag[attr]</span>
+    </div>
+    <div class="card-grid">
+      <div class="card">
+        <div class="card-head"><span class="card-label">Examples</span></div>
+        <pre><span class="comment">// input with type submit</span>
+<span class="keyword">await</span> page.<span class="method">locator</span>(<span class="string">"input[type='submit']"</span>).<span class="method">click</span>();
+
+<span class="comment">// button with specific id</span>
+<span class="keyword">await</span> page.<span class="method">locator</span>(<span class="string">"button[id='signInBtn']"</span>).<span class="method">click</span>();
+
+<span class="comment">// anchor with contains match</span>
+<span class="keyword">await</span> page.<span class="method">locator</span>(<span class="string">"a[href*='login']"</span>).<span class="method">click</span>();
+
+<span class="comment">// input with specific class</span>
+<span class="keyword">await</span> page.<span class="method">locator</span>(<span class="string">"input[class='form-control']"</span>).<span class="method">fill</span>(<span class="string">"text"</span>);</pre>
+      </div>
+      <div class="card">
+        <div class="card-head"><span class="card-label">Why Use This?</span></div>
+        <pre><span class="comment">// More specific = less chance of</span>
+<span class="comment">// matching the wrong element</span>
+
+<span class="comment">// ❌ Too broad — might match wrong button</span>
+<span class="keyword">await</span> page.<span class="method">locator</span>(<span class="string">"button"</span>).<span class="method">click</span>();
+
+<span class="comment">// ✅ Specific — targets exact element</span>
+<span class="keyword">await</span> page.<span class="method">locator</span>(<span class="string">"button[type='submit']"</span>).<span class="method">click</span>();</pre>
+      </div>
+    </div>
+  </section>
+
+  <!-- 07 PARENT CHILD -->
+  <section id="s7">
+    <div class="section-header">
+      <span class="section-num">07</span>
+      <h2>Parent &gt; Direct Child</h2>
+      <span class="badge badge-green">parent &gt; child</span>
+    </div>
+    <div class="card-grid">
+      <div class="card">
+        <div class="card-head"><span class="card-label">HTML</span></div>
+        <pre><span class="html-tag">&lt;div</span> id=<span class="string">"form"</span><span class="html-tag">&gt;</span>
+  <span class="html-tag">&lt;input</span> type=<span class="string">"text"</span><span class="html-tag">&gt;</span>   <span class="comment">← direct child ✅</span>
+  <span class="html-tag">&lt;span&gt;</span>
+    <span class="html-tag">&lt;input</span> type=<span class="string">"text"</span><span class="html-tag">&gt;</span> <span class="comment">← NOT direct child ❌</span>
+  <span class="html-tag">&lt;/span&gt;</span>
+<span class="html-tag">&lt;/div&gt;</span></pre>
+      </div>
+      <div class="card">
+        <div class="card-head"><span class="card-label">Playwright</span></div>
+        <pre><span class="comment">// Only matches direct children</span>
+<span class="keyword">await</span> page.<span class="method">locator</span>(<span class="string">"div#form > input[type='text']"</span>).<span class="method">fill</span>(<span class="string">"test"</span>);
+
+<span class="comment">// List items — direct children of ul</span>
+<span class="keyword">await</span> page.<span class="method">locator</span>(<span class="string">"ul.menu > li"</span>).<span class="method">first</span>().<span class="method">click</span>();
+
+<span class="comment">// Table row — direct child of tbody</span>
+<span class="keyword">await</span> page.<span class="method">locator</span>(<span class="string">"tbody > tr"</span>).<span class="method">nth</span>(0).<span class="method">click</span>();</pre>
+      </div>
+    </div>
+  </section>
+
+  <!-- 08 DESCENDANT -->
+  <section id="s8">
+    <div class="section-header">
+      <span class="section-num">08</span>
+      <h2>Ancestor Descendant (Any Level)</h2>
+      <span class="badge badge-red">ancestor child</span>
+    </div>
+    <div class="card-grid">
+      <div class="card">
+        <div class="card-head"><span class="card-label">HTML</span></div>
+        <pre><span class="html-tag">&lt;div</span> class=<span class="string">"login-form"</span><span class="html-tag">&gt;</span>
+  <span class="html-tag">&lt;section&gt;</span>
+    <span class="html-tag">&lt;input</span> id=<span class="string">"username"</span><span class="html-tag">&gt;</span> <span class="comment">← matches ✅</span>
+  <span class="html-tag">&lt;/section&gt;</span>
+<span class="html-tag">&lt;/div&gt;</span></pre>
+      </div>
+      <div class="card">
+        <div class="card-head"><span class="card-label">Playwright</span></div>
+        <pre><span class="comment">// Matches at ANY depth inside ancestor</span>
+<span class="keyword">await</span> page.<span class="method">locator</span>(<span class="string">"div.login-form input#username"</span>).<span class="method">fill</span>(<span class="string">"test"</span>);
+
+<span class="comment">// Table → any input inside it</span>
+<span class="keyword">await</span> page.<span class="method">locator</span>(<span class="string">"table input"</span>).<span class="method">fill</span>(<span class="string">"value"</span>);
+
+<span class="comment">// Form → any button inside it</span>
+<span class="keyword">await</span> page.<span class="method">locator</span>(<span class="string">"form button"</span>).<span class="method">click</span>();</pre>
+      </div>
+    </div>
+  </section>
+
+  <!-- 09 NTH CHILD -->
+  <section id="s9">
+    <div class="section-header">
+      <span class="section-num">09</span>
+      <h2>nth-child / first / last</h2>
+      <span class="badge badge-blue">:nth-child(n)</span>
+    </div>
+    <div class="card-grid">
+      <div class="card">
+        <div class="card-head"><span class="card-label">HTML</span></div>
+        <pre><span class="html-tag">&lt;ul&gt;</span>
+  <span class="html-tag">&lt;li&gt;</span>Item 1<span class="html-tag">&lt;/li&gt;</span>  <span class="comment">← :first-child / :nth-child(1)</span>
+  <span class="html-tag">&lt;li&gt;</span>Item 2<span class="html-tag">&lt;/li&gt;</span>  <span class="comment">← :nth-child(2)</span>
+  <span class="html-tag">&lt;li&gt;</span>Item 3<span class="html-tag">&lt;/li&gt;</span>  <span class="comment">← :last-child</span>
+<span class="html-tag">&lt;/ul&gt;</span></pre>
+      </div>
+      <div class="card">
+        <div class="card-head"><span class="card-label">Playwright</span></div>
+        <pre><span class="keyword">await</span> page.<span class="method">locator</span>(<span class="string">"li:first-child"</span>).<span class="method">click</span>();
+<span class="keyword">await</span> page.<span class="method">locator</span>(<span class="string">"li:last-child"</span>).<span class="method">click</span>();
+<span class="keyword">await</span> page.<span class="method">locator</span>(<span class="string">"li:nth-child(2)"</span>).<span class="method">click</span>();
+
+<span class="comment">// Playwright native (preferred)</span>
+<span class="keyword">await</span> page.<span class="method">locator</span>(<span class="string">"li"</span>).<span class="method">first</span>().<span class="method">click</span>();
+<span class="keyword">await</span> page.<span class="method">locator</span>(<span class="string">"li"</span>).<span class="method">last</span>().<span class="method">click</span>();
+<span class="keyword">await</span> page.<span class="method">locator</span>(<span class="string">"li"</span>).<span class="method">nth</span>(1).<span class="method">click</span>(); <span class="comment">// 0-indexed</span></pre>
+      </div>
+    </div>
+  </section>
+
+  <!-- 10 SIBLING -->
+  <section id="s10">
+    <div class="section-header">
+      <span class="section-num">10</span>
+      <h2>Sibling Selectors</h2>
+      <span class="badge badge-purple">+ and ~</span>
+    </div>
+    <div class="card-grid">
+      <div class="card">
+        <div class="card-head"><span class="card-label">Adjacent Sibling <code style="font-family:monospace;font-size:0.75rem">+</code></span></div>
+        <pre><span class="comment">// HTML: &lt;label&gt;User&lt;/label&gt; &lt;input type="text"&gt;
+// Selects input IMMEDIATELY after label</span>
+<span class="keyword">await</span> page.<span class="method">locator</span>(<span class="string">"label + input"</span>).<span class="method">fill</span>(<span class="string">"rahulshetty"</span>);
+
+<span class="comment">// HTML: &lt;h2&gt;Title&lt;/h2&gt; &lt;p&gt;text&lt;/p&gt;</span>
+<span class="keyword">await</span> page.<span class="method">locator</span>(<span class="string">"h2 + p"</span>).<span class="method">textContent</span>();</pre>
+      </div>
+      <div class="card">
+        <div class="card-head"><span class="card-label">General Sibling <code style="font-family:monospace;font-size:0.75rem">~</code></span></div>
+        <pre><span class="comment">// Selects ALL siblings after the first el
+// HTML: &lt;label&gt;...&lt;/label&gt; &lt;span&gt;&lt;/span&gt; &lt;input&gt;
+// ~ matches input even though span is in between</span>
+<span class="keyword">await</span> page.<span class="method">locator</span>(<span class="string">"label ~ input"</span>).<span class="method">fill</span>(<span class="string">"test"</span>);
+
+<span class="comment">// Difference: + is ONLY next, ~ is ANY after</span></pre>
+      </div>
+    </div>
+  </section>
+
+  <!-- 11 PSEUDO -->
+  <section id="s11">
+    <div class="section-header">
+      <span class="section-num">11</span>
+      <h2>Pseudo Class Selectors</h2>
+      <span class="badge badge-green">:pseudo</span>
+    </div>
+    <div class="card-grid">
+      <div class="card">
+        <div class="card-head"><span class="card-label">State Pseudo-classes</span></div>
+        <pre><span class="comment">// :checked — selected checkbox/radio</span>
+<span class="keyword">await</span> page.<span class="method">locator</span>(<span class="string">"input:checked"</span>).<span class="method">isChecked</span>();
+
+<span class="comment">// :disabled — disabled input</span>
+<span class="keyword">await</span> page.<span class="method">locator</span>(<span class="string">"button:disabled"</span>).<span class="method">isDisabled</span>();
+
+<span class="comment">// :enabled — enabled input</span>
+<span class="keyword">await</span> page.<span class="method">locator</span>(<span class="string">"input:enabled"</span>).<span class="method">fill</span>(<span class="string">"test"</span>);
+
+<span class="comment">// :visible (Playwright-specific)</span>
+<span class="keyword">await</span> page.<span class="method">locator</span>(<span class="string">"button:visible"</span>).<span class="method">click</span>();</pre>
+      </div>
+      <div class="card">
+        <div class="card-head"><span class="card-label">:not() Selector</span></div>
+        <pre><span class="comment">// All inputs EXCEPT submit buttons</span>
+<span class="keyword">await</span> page.<span class="method">locator</span>(<span class="string">"input:not([type='submit'])"</span>).<span class="method">fill</span>(<span class="string">"test"</span>);
+
+<span class="comment">// All li except first</span>
+<span class="keyword">await</span> page.<span class="method">locator</span>(<span class="string">"li:not(:first-child)"</span>).<span class="method">count</span>();
+
+<span class="comment">// Buttons that are not disabled</span>
+<span class="keyword">await</span> page.<span class="method">locator</span>(<span class="string">"button:not(:disabled)"</span>).<span class="method">click</span>();</pre>
+      </div>
+    </div>
+  </section>
+
+  <!-- 12 COMBINING -->
+  <section id="s12">
+    <div class="section-header">
+      <span class="section-num">12</span>
+      <h2>Combining Multiple Selectors</h2>
+      <span class="badge badge-red">mixed</span>
+    </div>
+    <div class="card-full">
+      <div class="card-head"><span class="card-label">Real-world combinations</span></div>
+      <pre><span class="comment">// ID + attribute</span>
+<span class="keyword">await</span> page.<span class="method">locator</span>(<span class="string">"input#username[type='text']"</span>).<span class="method">fill</span>(<span class="string">"rahulshetty"</span>);
+
+<span class="comment">// Class + attribute + pseudo</span>
+<span class="keyword">await</span> page.<span class="method">locator</span>(<span class="string">"input.form-control[type='password']:enabled"</span>).<span class="method">fill</span>(<span class="string">"pass123"</span>);
+
+<span class="comment">// Parent > child with attribute</span>
+<span class="keyword">await</span> page.<span class="method">locator</span>(<span class="string">"div.login-box > input[type='text']"</span>).<span class="method">fill</span>(<span class="string">"rahulshetty"</span>);
+
+<span class="comment">// Tag + class + attribute</span>
+<span class="keyword">await</span> page.<span class="method">locator</span>(<span class="string">"button.btn[data-action='submit']"</span>).<span class="method">click</span>();
+
+<span class="comment">// Ancestor descendant + nth-child</span>
+<span class="keyword">await</span> page.<span class="method">locator</span>(<span class="string">"table.data-table tr:nth-child(3) td"</span>).<span class="method">first</span>().<span class="method">textContent</span>();
+
+<span class="comment">// Sibling + attribute</span>
+<span class="keyword">await</span> page.<span class="method">locator</span>(<span class="string">"label[for='email'] + input[type='email']"</span>).<span class="method">fill</span>(<span class="string">"a@b.com"</span>);</pre>
+    </div>
+  </section>
+
+  <!-- 13 PLAYWRIGHT METHODS -->
+  <section id="s13">
+    <div class="section-header">
+      <span class="section-num">13</span>
+      <h2>Playwright Locator Methods</h2>
+      <span class="badge badge-blue">API</span>
+    </div>
+    <table class="cheatsheet">
+      <thead>
+        <tr>
+          <th>Method</th>
+          <th>Purpose</th>
+          <th>Example</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><code>.fill("text")</code></td>
+          <td class="desc">Clear & type into input</td>
+          <td class="example-col">locator("#user").fill("name")</td>
+        </tr>
+        <tr>
+          <td><code>.click()</code></td>
+          <td class="desc">Click the element</td>
+          <td class="example-col">locator(".btn").click()</td>
+        </tr>
+        <tr>
+          <td><code>.textContent()</code></td>
+          <td class="desc">Get all text (including hidden)</td>
+          <td class="example-col">locator("p").textContent()</td>
+        </tr>
+        <tr>
+          <td><code>.innerText()</code></td>
+          <td class="desc">Get only visible text</td>
+          <td class="example-col">locator("p").innerText()</td>
+        </tr>
+        <tr>
+          <td><code>.getAttribute("attr")</code></td>
+          <td class="desc">Get attribute value</td>
+          <td class="example-col">locator("a").getAttribute("href")</td>
+        </tr>
+        <tr>
+          <td><code>.isVisible()</code></td>
+          <td class="desc">Check if element is visible</td>
+          <td class="example-col">locator(".modal").isVisible()</td>
+        </tr>
+        <tr>
+          <td><code>.isEnabled()</code></td>
+          <td class="desc">Check if element is enabled</td>
+          <td class="example-col">locator("button").isEnabled()</td>
+        </tr>
+        <tr>
+          <td><code>.isChecked()</code></td>
+          <td class="desc">Check if checkbox is checked</td>
+          <td class="example-col">locator("[type='checkbox']").isChecked()</td>
+        </tr>
+        <tr>
+          <td><code>.count()</code></td>
+          <td class="desc">Count matching elements</td>
+          <td class="example-col">locator("li").count()</td>
+        </tr>
+        <tr>
+          <td><code>.first()</code></td>
+          <td class="desc">First matched element</td>
+          <td class="example-col">locator("li").first()</td>
+        </tr>
+        <tr>
+          <td><code>.last()</code></td>
+          <td class="desc">Last matched element</td>
+          <td class="example-col">locator("li").last()</td>
+        </tr>
+        <tr>
+          <td><code>.nth(n)</code></td>
+          <td class="desc">nth element (0-indexed)</td>
+          <td class="example-col">locator("li").nth(2)</td>
+        </tr>
+        <tr>
+          <td><code>.hover()</code></td>
+          <td class="desc">Hover over element</td>
+          <td class="example-col">locator(".menu").hover()</td>
+        </tr>
+        <tr>
+          <td><code>.selectOption("val")</code></td>
+          <td class="desc">Select dropdown option</td>
+          <td class="example-col">locator("select").selectOption("IN")</td>
+        </tr>
+        <tr>
+          <td><code>.check() / .uncheck()</code></td>
+          <td class="desc">Check/uncheck checkbox</td>
+          <td class="example-col">locator("[type='checkbox']").check()</td>
+        </tr>
+        <tr>
+          <td><code>.waitFor()</code></td>
+          <td class="desc">Wait until element is ready</td>
+          <td class="example-col">locator(".spinner").waitFor({state:'hidden'})</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- 14 CHEAT SHEET -->
+  <section id="s14">
+    <div class="section-header">
+      <span class="section-num">14</span>
+      <h2>Complete Cheat Sheet</h2>
+      <span class="badge badge-green">Quick Ref</span>
+    </div>
+    <table class="cheatsheet">
+      <thead>
+        <tr>
+          <th>Selector</th>
+          <th>Syntax</th>
+          <th>Example</th>
+          <th>Matches</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>ID</td>
+          <td><code>#id</code></td>
+          <td class="example-col">#username</td>
+          <td class="desc">Element with id="username"</td>
+        </tr>
+        <tr>
+          <td>Class</td>
+          <td><code>.class</code></td>
+          <td class="example-col">.btn-primary</td>
+          <td class="desc">Elements with that class</td>
+        </tr>
+        <tr>
+          <td>Tag</td>
+          <td><code>tag</code></td>
+          <td class="example-col">button</td>
+          <td class="desc">All button elements</td>
+        </tr>
+        <tr>
+          <td>Attribute exact</td>
+          <td><code>[attr='val']</code></td>
+          <td class="example-col">[type='text']</td>
+          <td class="desc">Exact value match</td>
+        </tr>
+        <tr>
+          <td>Attribute contains</td>
+          <td><code>[attr*='val']</code></td>
+          <td class="example-col">[style*='block']</td>
+          <td class="desc">Value contains substring</td>
+        </tr>
+        <tr>
+          <td>Attribute starts</td>
+          <td><code>[attr^='val']</code></td>
+          <td class="example-col">[href^='https']</td>
+          <td class="desc">Value starts with</td>
+        </tr>
+        <tr>
+          <td>Attribute ends</td>
+          <td><code>[attr$='val']</code></td>
+          <td class="example-col">[name$='Name']</td>
+          <td class="desc">Value ends with</td>
+        </tr>
+        <tr>
+          <td>Direct child</td>
+          <td><code>A > B</code></td>
+          <td class="example-col">ul > li</td>
+          <td class="desc">B that is direct child of A</td>
+        </tr>
+        <tr>
+          <td>Descendant</td>
+          <td><code>A B</code></td>
+          <td class="example-col">div input</td>
+          <td class="desc">B anywhere inside A</td>
+        </tr>
+        <tr>
+          <td>First child</td>
+          <td><code>:first-child</code></td>
+          <td class="example-col">li:first-child</td>
+          <td class="desc">First sibling element</td>
+        </tr>
+        <tr>
+          <td>Last child</td>
+          <td><code>:last-child</code></td>
+          <td class="example-col">li:last-child</td>
+          <td class="desc">Last sibling element</td>
+        </tr>
+        <tr>
+          <td>nth child</td>
+          <td><code>:nth-child(n)</code></td>
+          <td class="example-col">li:nth-child(2)</td>
+          <td class="desc">nth sibling (1-indexed)</td>
+        </tr>
+        <tr>
+          <td>Not</td>
+          <td><code>:not(sel)</code></td>
+          <td class="example-col">input:not([type='submit'])</td>
+          <td class="desc">Excludes matching elements</td>
+        </tr>
+        <tr>
+          <td>Adjacent sibling</td>
+          <td><code>A + B</code></td>
+          <td class="example-col">label + input</td>
+          <td class="desc">B immediately after A</td>
+        </tr>
+        <tr>
+          <td>General sibling</td>
+          <td><code>A ~ B</code></td>
+          <td class="example-col">label ~ input</td>
+          <td class="desc">All B after A (same parent)</td>
+        </tr>
+        <tr>
+          <td>Checked</td>
+          <td><code>:checked</code></td>
+          <td class="example-col">input:checked</td>
+          <td class="desc">Checked checkboxes/radios</td>
+        </tr>
+        <tr>
+          <td>Disabled</td>
+          <td><code>:disabled</code></td>
+          <td class="example-col">button:disabled</td>
+          <td class="desc">Disabled form elements</td>
+        </tr>
+        <tr>
+          <td>Enabled</td>
+          <td><code>:enabled</code></td>
+          <td class="example-col">input:enabled</td>
+          <td class="desc">Enabled form elements</td>
+        </tr>
+        <tr>
+          <td>Visible (PW)</td>
+          <td><code>:visible</code></td>
+          <td class="example-col">div:visible</td>
+          <td class="desc">Visible elements only</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- 15 PRO TIPS -->
+  <section id="s15">
+    <div class="section-header">
+      <span class="section-num">15</span>
+      <h2>Pro Tips</h2>
+      <span class="badge badge-purple">Best Practices</span>
+    </div>
+    <div class="tips-grid">
+      <div class="tip">
+        <div class="tip-icon">🎯</div>
+        <h4>Prefer ID selectors</h4>
+        <p>IDs are the most reliable. Always use <code>#id</code> when available — they are unique and unlikely to break.</p>
+      </div>
+      <div class="tip">
+        <div class="tip-icon">🔗</div>
+        <h4>Chain for precision</h4>
+        <p>Combine selectors like <code>div.form > input#user</code> to uniquely target elements and avoid false matches.</p>
+      </div>
+      <div class="tip">
+        <div class="tip-icon">🔢</div>
+        <h4>.nth() is 0-indexed</h4>
+        <p>Playwright's <code>.nth(0)</code> = first element. But CSS <code>:nth-child(1)</code> = first element. Don't confuse them.</p>
+      </div>
+      <div class="tip">
+        <div class="tip-icon">👁️</div>
+        <h4>Use :visible for dynamic UI</h4>
+        <p>Elements can be in the DOM but hidden. Use <code>:visible</code> in Playwright to only interact with truly visible elements.</p>
+      </div>
+      <div class="tip">
+        <div class="tip-icon">🧪</div>
+        <h4>Test selectors in DevTools</h4>
+        <p>Open browser DevTools → Console → type <code>document.querySelector("#yourSelector")</code> to test before coding.</p>
+      </div>
+      <div class="tip">
+        <div class="tip-icon">⚡</div>
+        <h4>Avoid over-qualified selectors</h4>
+        <p>Don't write <code>html body div.form input#username</code> — just <code>#username</code> is enough and more maintainable.</p>
+      </div>
+      <div class="tip">
+        <div class="tip-icon">🔄</div>
+        <h4>Use .count() before acting</h4>
+        <p>Before clicking or filling, use <code>await locator.count()</code> to verify the element exists and avoid runtime errors.</p>
+      </div>
+      <div class="tip">
+        <div class="tip-icon">📌</div>
+        <h4>Attribute * = is powerful</h4>
+        <p>When dynamic IDs/classes are used, <code>[class*='partial']</code> and <code>[style*='display']</code> are your best friends.</p>
+      </div>
+    </div>
+  </section>
+
+  <hr>
+  <a href="#top" class="back-top">↑ Back to Top</a>
+
+</div>
+</body>
+</html>
